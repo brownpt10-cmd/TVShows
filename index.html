@@ -45,6 +45,7 @@
 
   /* Header */
   .header { background: linear-gradient(135deg, #0f1117 0%, #1a0a2e 100%); padding: 20px 24px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .brand-logo { display: block; width: 72px; height: 72px; margin-bottom: 18px; }
   .header h1 { font-size: 1.6rem; font-weight: 800; }
   .header h1 span { color: var(--accent); }
   .updated { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
@@ -237,8 +238,9 @@
 
 <div class="header">
   <div>
+    <img class="brand-logo" src="data:image/png;base64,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" alt="Circle Peak logo" width="72" height="72">
     <h1><span>TV &amp; Movie</span> Tracker 2026</h1>
-    <div class="updated">Updated: Week of September 16, 2026 &nbsp;·&nbsp; Sources: TVLine · Rotten Tomatoes · Hollywood Reporter · TV Insider · FlixPatrol</div>
+    <div class="updated">Updated: Week of December 10, 2026 &nbsp;·&nbsp; Sources: TVLine · Rotten Tomatoes · Hollywood Reporter · TV Insider · FlixPatrol</div>
   </div>
   <div style="text-align:right;">
     <div id="syncStatus" style="font-size:0.75rem;color:var(--muted);"></div>
@@ -302,7 +304,7 @@
   </div>
 
   <div style="padding:16px 20px 0">
-    <div class="section-title">🔴 Currently Airing TV Shows &amp; Original Movies — Week of September 16, 2026</div>
+    <div class="section-title">🔴 Currently Airing TV Shows &amp; Original Movies — Week of December 10, 2026</div>
   </div>
   <div class="tbl-wrap" style="margin:0 20px 24px">
     <table id="tv-table">
@@ -332,7 +334,7 @@
   <div class="premiere-grid" id="premiere-grid" style="padding:0 20px 20px"></div>
 
   <div style="padding:0 20px 0">
-    <div class="section-title">📅 Rest of July – December 2026 Upcoming Premieres</div>
+    <div class="section-title">📅 Upcoming Premieres — December 2026 – January 2027</div>
   </div>
   <div class="premiere-grid" id="upcoming-grid" style="padding:0 20px 20px"></div>
 
@@ -343,17 +345,13 @@
     <table id="tbd-table">
       <thead><tr><th>Show</th><th>Service</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><div class="show-name">The Diplomat S4</div></td><td><span class="badge badge-netflix">Netflix</span></td><td style="color:var(--muted);font-size:0.78rem">Date TBD</td></tr>
+        <tr><td><div class="show-name">The Diplomat S4</div></td><td><span class="badge badge-netflix">Netflix</span></td><td style="color:var(--muted);font-size:0.78rem">Date TBD — already renewed for S5 (Nov 2026)</td></tr>
         <tr><td><div class="show-name">Dune: Prophecy S2</div></td><td><span class="badge badge-hbo">Max</span></td><td style="color:var(--muted);font-size:0.78rem">Date TBD</td></tr>
-        <tr><td><div class="show-name">Emily in Paris S6</div></td><td><span class="badge badge-netflix">Netflix</span></td><td style="color:var(--muted);font-size:0.78rem">Date TBD</td></tr>
-        <tr><td><div class="show-name">The Gilded Age S4</div></td><td><span class="badge badge-hbo">Max</span></td><td style="color:var(--muted);font-size:0.78rem">Date TBD</td></tr>
         <tr><td><div class="show-name">The Witcher S5</div></td><td><span class="badge badge-netflix">Netflix</span></td><td style="color:var(--muted);font-size:0.78rem">Final Season</td></tr>
         <tr><td><div class="show-name">Lupin S4</div></td><td><span class="badge badge-netflix">Netflix</span></td><td style="color:var(--muted);font-size:0.78rem">Date TBD</td></tr>
         <tr><td><div class="show-name">My Life With the Walter Boys S3</div></td><td><span class="badge badge-netflix">Netflix</span></td><td style="color:var(--muted);font-size:0.78rem">Still not dated as of mid-September</td></tr>
-        <tr><td><div class="show-name">Pride and Prejudice</div></td><td><span class="badge badge-netflix">Netflix</span></td><td style="color:var(--muted);font-size:0.78rem">New Series</td></tr>
         <tr><td><div class="show-name">Untitled Larry David Project</div></td><td><span class="badge badge-hbo">Max</span></td><td style="color:var(--muted);font-size:0.78rem">TBD</td></tr>
         <tr><td><div class="show-name">War</div></td><td><span class="badge badge-hbo">Max</span></td><td style="color:var(--muted);font-size:0.78rem">TBD</td></tr>
-        <tr><td><div class="show-name">Below Deck S13</div></td><td><span class="badge badge-bravo">Bravo</span></td><td style="color:var(--muted);font-size:0.78rem">Filmed in Thailand/Phuket — Date TBD (2026)</td></tr>
         <tr><td><div class="show-name">Below Deck Adventure S4</div></td><td><span class="badge badge-bravo">Bravo</span></td><td style="color:var(--muted);font-size:0.78rem">Cast set (Jason Chambers, Daisy Kelliher, Ben Robinson) — previewed via RHOSLC crossover charter; premiere date still TBD as of mid-September</td></tr>
         <tr><td><div class="show-name">Below Deck Sailing Yacht S6</div></td><td><span class="badge badge-bravo">Bravo</span></td><td style="color:var(--muted);font-size:0.78rem">Not yet renewed — future still undecided</td></tr>
         <tr><td><div class="show-name">Severance S3</div></td><td><span class="badge badge-apple">Apple TV+</span></td><td style="color:var(--muted);font-size:0.78rem">Filming underway (started July 27, working title "Buffalo," through Dec 2026) — Apple now owns the show outright; expected mid-to-late 2027</td></tr>
@@ -362,8 +360,14 @@
         <tr><td><div class="show-name">Anne Rice's Queen of the Damned (Interview w/ Vampire S4)</div></td><td><span class="badge badge-amcplus">AMC</span></td><td style="color:var(--muted);font-size:0.78rem">Officially renewed Sept 2026, Akasha-centric (Sheila Atim) — expected around 2028</td></tr>
         <tr><td><div class="show-name">Silo S4 (Final Season)</div></td><td><span class="badge badge-apple">Apple TV+</span></td><td style="color:var(--muted);font-size:0.78rem">Dated for July 9, 2027</td></tr>
         <tr><td><div class="show-name">House of the Dragon S4 (Final Season)</div></td><td><span class="badge badge-hbo">Max</span></td><td style="color:var(--muted);font-size:0.78rem">Confirmed as the final season, no date yet</td></tr>
-        <tr><td><div class="show-name">Landman S3</div></td><td><span class="badge badge-paramount">Paramount+</span></td><td style="color:var(--muted);font-size:0.78rem">Renewed — early 2027 now looks more likely than late 2026</td></tr>
+        <tr><td><div class="show-name">Landman S3</div></td><td><span class="badge badge-paramount">Paramount+</span></td><td style="color:var(--muted);font-size:0.78rem">Production delays pushed it to 2027 — no date yet</td></tr>
         <tr><td><div class="show-name">Power: Origins</div></td><td><span class="badge badge-other">Starz</span></td><td style="color:var(--muted);font-size:0.78rem">New spinoff following Raising Kanan's series finale — no date yet</td></tr>
+              <tr><td><div class="show-name">The Night Agent S4 (Final Season)</div></td><td><span class="badge badge-netflix">Netflix</span></td><td style="color:var(--muted);font-size:0.78rem">Filming wrapped — 2027 premiere, no date</td></tr>
+        <tr><td><div class="show-name">Slow Horses S7</div></td><td><span class="badge badge-apple">Apple TV+</span></td><td style="color:var(--muted);font-size:0.78rem">Adapts Bad Actors — expected 2027; renewed through S10</td></tr>
+        <tr><td><div class="show-name">Black Doves S3</div></td><td><span class="badge badge-netflix">Netflix</span></td><td style="color:var(--muted);font-size:0.78rem">Renewed Dec 9, 2026</td></tr>
+        <tr><td><div class="show-name">Pluribus S2</div></td><td><span class="badge badge-apple">Apple TV+</span></td><td style="color:var(--muted);font-size:0.78rem">Renewed — no date yet</td></tr>
+        <tr><td><div class="show-name">The Rings of Power S4</div></td><td><span class="badge badge-prime">Prime Video</span></td><td style="color:var(--muted);font-size:0.78rem">Renewed Nov 2026</td></tr>
+        <tr><td><div class="show-name">Ted Lasso S5</div></td><td><span class="badge badge-apple">Apple TV+</span></td><td style="color:var(--muted);font-size:0.78rem">Renewed Nov 2026</td></tr>
       </tbody>
     </table>
   </div>
@@ -486,7 +490,7 @@
 <!-- ============ MOVIE PREMIERES ============ -->
 <div id="tab-movie-premieres" class="panel">
   <div style="padding:16px 20px 0">
-    <div class="section-title">🎥 Coming to Theaters &amp; Streaming — September 2026</div>
+    <div class="section-title">🎥 Coming to Theaters &amp; Streaming — December 2026</div>
   </div>
   <div class="premiere-grid" id="movie-premiere-grid" style="padding:0 20px 20px"></div>
 </div>
@@ -494,7 +498,7 @@
 <!-- ============ NEWS ============ -->
 <div id="tab-news" class="panel">
   <div style="padding:4px 0 0">
-    <div class="section-title">📰 Week of September 16, 2026 — TV & Movie News</div>
+    <div class="section-title">📰 Week of December 10, 2026 — TV & Movie News</div>
   </div>
   <div class="news-grid" id="news-grid"></div>
 </div>
@@ -519,17 +523,15 @@
 const TV_SHOWS = [
   // Currently Airing / within the 1-year retention window
   { title: "Widow's Bay", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-04-01", season: 1, ep: "S1 FINALE — Emmy Sweep", rt: null, desc: "Katie Dippold's comedy-horror ran weekly April–June 2026. NEW to the Anchor Watchlist after sweeping the Sept 14, 2026 Emmys with a record 14 wins (incl. Comedy Series, Matthew Rhys, Kate O'Flynn, Stephen Root, Hiro Murai, Dippold) out of 19 nominations. Was missing from prior updates — added now.", current: true },
-  { title: "Pluribus", service: "apple", serviceLabel: "Apple TV+", premiere: "2025-11-07", season: 1, ep: "S1 FINALE — Renewed for S2", rt: null, desc: "Vince Gilligan/Rhea Seehorn sci-fi drama — the most miserable person on Earth must save the world from happiness. Ran weekly Nov 7 – Dec 26, 2025; already renewed for Season 2. Seehorn won her first Emmy (Lead Actress, Drama) at the Sept 2026 ceremony. NEW to the Anchor Watchlist — was missing from prior updates; nearing the edge of its 1-year window (premiered Nov 2025), watch for S2 date to reset the clock.", current: true },
   { title: "Little House on the Prairie", service: "netflix", serviceLabel: "Netflix", premiere: "2026-07-09", season: 1, ep: "All Eps Out", rt: null, desc: "New 8-episode reimagining of the classic frontier family drama — full season dropped July 9.", current: true },
   { title: "The Five-Star Weekend", service: "peacock", serviceLabel: "Peacock", premiere: "2026-07-09", season: 1, ep: "S1 FINALE — Renewed for S2", rt: null, desc: "Jennifer Garner-led limited series — a celebrity chef invites three friends from different life stages for a weekend in Nantucket after a loss. D'Arcy Carden, Gemma Chan, Regina Hall, Chloë Sevigny and Timothy Olyphant co-star. Peacock renewed it for Season 2 in late August.", current: true },
-  { title: "Big Brother", service: "other", serviceLabel: "CBS", premiere: "2026-07-09", season: 28, ep: "Nearing Live Finale", rt: null, desc: "Season 28 has been running since July 9 and is approaching its live season finale in late September.", current: true },
-  { title: "Below Deck Mediterranean", service: "bravo", serviceLabel: "Bravo", premiere: "2026-06-01", season: 11, ep: "Nearing Finale", rt: null, desc: "Season 11 — filmed in Dubrovnik, Croatia. Mondays on Bravo, next-day on Peacock. Anchor Watchlist show (Below Deck franchise) — nearing its finale after a summer-long run.", current: true },
+  { title: "Big Brother", service: "other", serviceLabel: "CBS", premiere: "2026-07-09", season: 28, ep: "S28 FINALE", rt: null, desc: "Season 28 has been running since July 9 and is approaching its live season finale in late September.", current: true },
+  { title: "Below Deck Mediterranean", service: "bravo", serviceLabel: "Bravo", premiere: "2026-06-01", season: 11, ep: "S11 FINALE", rt: null, desc: "Season 11 — filmed in Dubrovnik, Croatia. Mondays on Bravo, next-day on Peacock. Anchor Watchlist show (Below Deck franchise) — nearing its finale after a summer-long run.", current: true },
   { title: "Below Deck Down Under", service: "bravo", serviceLabel: "Bravo", premiere: "2026-02-02", season: 4, ep: "S4 FINALE", rt: null, desc: "Season 4 wrapped its run this spring. Anchor Watchlist show (Below Deck franchise) — kept per 1-year retention window.", current: true },
   { title: "Daredevil: Born Again", service: "disney", serviceLabel: "Disney+", premiere: "2026-03-24", season: 2, ep: "S2 FINALE", rt: null, desc: "Season 2 wrapped May 5. Anchor Watchlist show — kept per 1-year retention window.", current: true },
   { title: "The Punisher: One Last Kill", service: "disney", serviceLabel: "Disney+", premiere: "2026-05-12", season: 1, ep: "Special — Complete", rt: null, desc: "Marvel Television Special Presentation continuing Frank Castle's story after Daredevil: Born Again S2. Anchor Watchlist show.", current: true },
   { title: "The Pitt", service: "hbo", serviceLabel: "HBO Max", premiere: "2026-01-08", season: 2, ep: "S2 FINALE — Won 2 Emmys", rt: null, desc: "Season 2 ran weekly Jan 8 – Apr 16. Won Outstanding Drama Series (again) and Lead Actor (Noah Wyle, again) at the Sept 14, 2026 Emmys. Anchor Watchlist show — kept per 1-year retention window.", current: true },
   { title: "Industry", service: "hbo", serviceLabel: "HBO", premiere: "2026-01-11", season: 4, ep: "S4 FINALE", rt: null, desc: "Season 4 ran weekly starting Jan 11 (8 episodes). Anchor Watchlist show — kept per 1-year retention window.", current: true },
-  { title: "Landman", service: "paramount", serviceLabel: "Paramount+", premiere: "2025-11-16", season: 2, ep: "S2 FINALE", rt: null, desc: "Season 2 ran Nov 16, 2025 – Jan 18, 2026. Companion series to Dutton Ranch. Season 3 renewed but not yet dated — early 2027 now looks more likely than a late-2026 return. Anchor Watchlist show — kept per 1-year retention window.", current: true },
   { title: "Dark Winds", service: "amcplus", serviceLabel: "AMC", premiere: "2026-02-15", season: 4, ep: "S4 FINALE", rt: null, desc: "Season 4 ran weekly Feb 15 onward (8 episodes). Anchor Watchlist show — kept per 1-year retention window.", current: true },
   { title: "Your Friends & Neighbors", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-04-03", season: 2, ep: "S2 FINALE", rt: null, desc: "Season 2 premiered April 3. Jon Hamm. Anchor Watchlist show — kept per 1-year retention window.", current: true },
   { title: "For All Mankind", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-03-27", season: 5, ep: "S5 FINALE", rt: null, desc: "Season 5 premiered March 27. Anchor Watchlist show — kept per 1-year retention window.", current: true },
@@ -566,8 +568,8 @@ const TV_SHOWS = [
   { title: "Stranger Things: Tales From '85", service: "netflix", serviceLabel: "Netflix", premiere: "2026-04-23", season: 1, ep: null, rt: null, desc: "Stranger Things spin-off anthology.", current: true },
   { title: "Good Omens", service: "prime", serviceLabel: "Prime Video", premiere: "2026-05-13", season: 3, ep: "S3 FINALE", rt: null, desc: "Final season has wrapped its 6-episode run. Prime Video.", current: true },
   { title: "Rick and Morty", service: "other", serviceLabel: "Adult Swim", premiere: "2026-05-24", season: 9, ep: "S9 FINALE", rt: null, desc: "Season 9 finale aired July 26 on Adult Swim, followed by the spinoff special 'President Curtis.'", current: true },
-  { title: "The Testaments", service: "hulu", serviceLabel: "Hulu", premiere: "2026-04-08", season: 1, ep: "S1E13", rt: 87, desc: "Handmaid's Tale sequel. 87% RT. Hulu.", current: true },
-  { title: "Euphoria", service: "hbo", serviceLabel: "HBO Max", premiere: "2026-04-12", season: 3, ep: "S3E11", rt: 40, desc: "Controversial S3 — only 40% RT. Sunday nights.", current: true },
+  { title: "The Testaments", service: "hulu", serviceLabel: "Hulu", premiere: "2026-04-08", season: 1, ep: "Season Complete", rt: 87, desc: "Handmaid's Tale sequel. 87% RT. Hulu.", current: true },
+  { title: "Euphoria", service: "hbo", serviceLabel: "HBO Max", premiere: "2026-04-12", season: 3, ep: "Season Complete", rt: 40, desc: "Controversial S3 — only 40% RT. Sunday nights.", current: true },
   { title: "Malcolm in the Middle: Life's Still Unfair", service: "hulu", serviceLabel: "Hulu", premiere: "2026-04-10", season: 1, ep: null, rt: 80, desc: "Revival limited series. Hulu.", current: true },
   { title: "Clarkson's Farm", service: "prime", serviceLabel: "Prime Video", premiere: "2026-06-03", season: 5, ep: "All Eps Out", rt: null, desc: "All episodes dropped. Final season.", current: true },
   { title: "Star Wars: Maul – Shadow Lord", service: "disney", serviceLabel: "Disney+", premiere: "2026-04-06", season: 1, ep: "SERIES COMPLETE", rt: 100, desc: "100% RT. The 13-episode season wrapped its Monday-night run over the summer.", current: true },
@@ -582,12 +584,30 @@ const TV_SHOWS = [
   { title: "Dancing With the Stars: The Next Pro", service: "abc", serviceLabel: "ABC", premiere: "2026-07-13", season: 1, ep: "Season Complete", rt: null, desc: "12 up-and-coming dancers competed for a pro spot on DWTS Season 35. Robert Irwin hosted; the competition has concluded.", current: true },
   { title: "Lucky", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-07-15", season: 1, ep: "SERIES COMPLETE", rt: 79, desc: "7-episode limited series. Anya Taylor-Joy plays a con artist forced on the run after a heist goes sideways, pursued by the FBI and a crime boss. Annette Bening, Timothy Olyphant, Aunjanue Ellis-Taylor co-star. Wrapped its run with the Aug 19 finale.", current: true },
   { title: "Ride or Die", service: "prime", serviceLabel: "Prime Video", premiere: "2026-07-15", season: 1, ep: "All Eps Out", rt: null, desc: "8-episode series. Octavia Spencer and Hannah Waddingham play best friends — one thinks the other is a forensic accountant, but she's secretly a deadly assassin for hire. Bill Nighy co-stars. Full season dropped July 15.", current: true },
-  { title: "Ted Lasso", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-08-05", season: 4, ep: "Ongoing (Weekly)", rt: null, desc: "Ted is wooed back to England to coach a women's team, reuniting with most of the Season 1-3 regulars. Mixed reviews — praised as cathartic comfort TV by some, criticized as overstuffed by others.", current: true },
+  { title: "Ted Lasso", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-08-05", season: 4, ep: "S4 FINALE — Renewed for S5", rt: null, desc: "Season 4 (Ted coaching a women's team in England) has wrapped. Apple TV renewed the series for Season 5 in late November 2026.", current: true },
   { title: "Reacher", service: "prime", serviceLabel: "Prime Video", premiere: "2026-08-12", season: 4, ep: "S4 FINALE", rt: 93, desc: "Based on Lee Child's Gone Tomorrow — Reacher's most politically charged, big-city outing yet. First 3 episodes dropped Aug 12, then weekly through today's (Sept 16) finale. 93% RT.", current: true },
   { title: "Outer Banks", service: "netflix", serviceLabel: "Netflix", premiere: "2026-08-20", season: 5, ep: "SERIES FINALE — All Eps Out", rt: null, desc: "The fifth and final season dropped all 10 episodes Aug 20 — the Pogues, grieving JJ, form an uneasy alliance with Rafe to hunt Blackbeard's Blue Crown. Closes out the series that began in 2020.", current: true },
   { title: "The Gentlemen", service: "netflix", serviceLabel: "Netflix", premiere: "2026-09-03", season: 2, ep: "All Eps Out", rt: null, desc: "Season 2 dropped Sept 3. Already renewed for Season 3 ahead of this premiere.", current: true },
   { title: "The Paper", service: "peacock", serviceLabel: "Peacock", premiere: "2026-09-09", season: 2, ep: "Ongoing", rt: null, desc: "The Office spinoff mockumentary returns for Season 2, premiered Sept 9 on Peacock.", current: true },
-  { title: "Slow Horses", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-09-16", season: 6, ep: "S6E1", rt: null, desc: "Gary Oldman's acclaimed spy drama returns — Episode 1, \"Circle of Life,\" premieres today (early access was Sept 15, 9pm ET). Weekly through the Oct 21 finale. Already renewed through Season 8 (adapting Clown Town).", current: true },
+  { title: "Slow Horses", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-09-16", season: 6, ep: "S6 FINALE — Renewed thru S10", rt: null, desc: "Gary Oldman's spy drama. Season 6 ran weekly Sept 16 – Oct 21. Apple has since renewed the show through Season 10; S7 (adapting Bad Actors) expected 2027. Anchor Watchlist show.", current: true },
+  // ---- Added 2026-12-10 ----
+  { title: "Below Deck", service: "bravo", serviceLabel: "Bravo", premiere: "2026-10-12", season: 13, ep: "S13E9 (Mondays)", rt: null, desc: "Season 13 premiered Oct 12 — Captain Kerry Titheradge and Fraser Olender, filmed in Thailand/Phuket. Mondays 8pm on Bravo, next day on Peacock (#1 on Peacock's TV chart this week). Anchor Watchlist show. Episode number estimated from the weekly cadence — verify.", current: true },
+  { title: "Where's Wanda?", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-10-21", season: 2, ep: "S2 FINALE", rt: null, desc: "Season 2 premiered Oct 21 and ran weekly through Dec 9. Anchor Watchlist show.", current: true },
+  { title: "Neagley", service: "prime", serviceLabel: "Prime Video", premiere: "2026-09-16", season: 1, ep: "S1 Complete — Renewed for S2", rt: null, desc: "Reacher spinoff following Frances Neagley. Renewed for Season 2; still in Prime's TV top 10.", current: true },
+  { title: "The Gilded Age", service: "hbo", serviceLabel: "HBO", premiere: "2026-11-01", season: 4, ep: "S4E7 — Finale Dec 20", rt: null, desc: "Eight-episode Season 4 premiered Nov 1, Sundays at 9pm. Finale airs Dec 20. Already renewed for Season 5. #1 on HBO Max's TV chart.", current: true },
+  { title: "The Lord of the Rings: The Rings of Power", service: "prime", serviceLabel: "Prime Video", premiere: "2026-11-11", season: 3, ep: "S3 FINALE", rt: null, desc: "Season 3 premiered Nov 11 (multi-episode launch) with a two-part finale Nov 25 — set during the height of the War of the Elves and Sauron. Renewed for Season 4.", current: true },
+  { title: "Percy Jackson and the Olympians", service: "disney", serviceLabel: "Disney+", premiere: "2026-11-20", season: 3, ep: "S3 FINALE Dec 11", rt: null, desc: "Season 3 adapts The Titan's Curse — two episodes weekly from Nov 20, two-episode finale Dec 11. #1 on Disney+'s TV chart.", current: true },
+  { title: "The Hunting Wives", service: "netflix", serviceLabel: "Netflix", premiere: "2026-11-26", season: 2, ep: "All Eps Out", rt: null, desc: "All 8 episodes of Season 2 dropped Nov 26 (Malin Akerman, Brittany Snow). Already renewed for Season 3. #2 on Netflix's TV chart.", current: true },
+  { title: "Trinity", service: "netflix", serviceLabel: "Netflix", premiere: "2026-12-01", season: 1, ep: "All Eps Out", rt: null, desc: "Seven-episode thriller: a naval officer (Gugu Mbatha-Raw) uncovers secrets tying the secretary of defense (Richard Madden) to a global threat. #1 on Netflix's TV chart.", current: true },
+  { title: "Collect & Praise", service: "netflix", serviceLabel: "Netflix", premiere: "2026-12-01", season: 1, ep: "All Eps Out", rt: null, desc: "Six-episode comedy: a money-hungry megachurch pastor (Druski) and his deacon (Mike Epps) scheme through scandal.", current: true },
+  { title: "Bad Monkey", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-12-02", season: 2, ep: "Ongoing (Weekly)", rt: null, desc: "Vince Vaughn mystery comedy returns for Season 2 — already renewed for Season 3. #1 on Apple TV's TV chart.", current: true },
+  { title: "Pride and Prejudice", service: "netflix", serviceLabel: "Netflix", premiere: "2026-12-03", season: 1, ep: "All Eps Out", rt: null, desc: "Dolly Alderton's six-episode Austen adaptation — Emma Corrin (Elizabeth), Jack Lowden (Darcy), Olivia Colman (Mrs. Bennet).", current: true },
+  { title: "P-Valley", service: "starz", serviceLabel: "Starz", premiere: "2026-12-04", season: 3, ep: "Final Season — Weekly", rt: null, desc: "The final season premiered Dec 4 with two episodes, Fridays on Starz.", current: true },
+  { title: "The Devil's Hour", service: "prime", serviceLabel: "Prime Video", premiere: "2026-12-04", season: 3, ep: "Final Season — All Eps Out", rt: null, desc: "Final season, five-episode binge dropped Dec 4.", current: true },
+  { title: "C.B. Strike", service: "hbo", serviceLabel: "HBO", premiere: "2026-12-07", season: 5, ep: "Ongoing (Mondays)", rt: null, desc: "Season 5 of the Robert Galbraith detective drama premiered Dec 7 with two episodes.", current: true },
+  { title: "Only Murders in the Building", service: "hulu", serviceLabel: "Hulu", premiere: "2026-12-08", season: 6, ep: "S6E2", rt: null, desc: "Season 6 premiered Dec 8 with two episodes, then weekly.", current: true },
+  { title: "The Murder of JonBenét Ramsey", service: "netflix", serviceLabel: "Netflix", premiere: "2026-12-10", season: 1, ep: "All Eps Out", rt: null, desc: "Limited series — Melissa McCarthy and Clive Owen as Patsy and John Ramsey. Dropped Dec 10 (sources differ on 6 vs. 8 episodes).", current: true },
+  { title: "Who the Hell Is Hamish?", service: "paramount", serviceLabel: "Paramount+", premiere: "2026-12-10", season: 1, ep: "All Eps Out", rt: null, desc: "Six-episode Australian drama — Dominic Cooper as a con man targeting a recently divorced mother.", current: true },
 ];
 
 // Original streaming movies — merged into the TV Shows/Original Movies tab.
@@ -595,44 +615,68 @@ const TV_SHOWS = [
 const ORIGINAL_MOVIES = [
   { title: "Heartstopper Forever", service: "netflix", serviceLabel: "Netflix", premiere: "2026-07-17", rt: null, desc: "Feature-length film concluding the beloved series — Nick and Charlie face a long-distance relationship as Nick heads to university. Original movie — retained here for 5 months from premiere." },
   { title: "Camp Rock 3", service: "disney", serviceLabel: "Disney+", premiere: "2026-08-13", rt: null, desc: "Connect 3 loses their opening act for a major reunion tour and returns to Camp Rock. Original movie — retained here for 5 months from premiere." },
-  { title: "Enola Holmes 3", service: "netflix", serviceLabel: "Netflix", premiere: "2026-07-01", rt: 69, desc: "Millie Bobby Brown returns as Sherlock Holmes' sister — in Malta about to marry Tewkesbury, Enola's wedding is interrupted when Sherlock goes missing. Henry Cavill, Louis Partridge co-star. Original movie — retained here for 5 months from premiere." },
+  { title: "Enola Holmes 3", service: "netflix", serviceLabel: "Netflix", premiere: "2026-07-01", rt: 69, desc: "Millie Bobby Brown returns as Enola Holmes. Premiered July 1 — past the 5-month window, but KEPT because Pat has it marked My List." },
   { title: "The Devil's Mouth", service: "prime", serviceLabel: "Prime Video", premiere: "2026-07-29", rt: null, desc: "A group of friends, including Kathryn Newton and Lana Condor, take a trip to Thailand and find something deadly lurking in a cave system. Original movie — retained here for 5 months from premiere." },
   { title: "The Dink", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-07-24", rt: null, desc: "Jake Johnson plays a former tennis pro past his prime who's drawn into competitive pickleball, with Ben Stiller producing. Mary Steenburgen, Ed Harris co-star. Original movie — retained here for 5 months from premiere." },
   { title: "They Fight", service: "hulu", serviceLabel: "Hulu", premiere: "2026-07-17", rt: null, desc: "A reformed ex-con (André Holland) mentors young boxers in Southeast D.C.; Wendell Pierce and Samira Wiley co-star. Original movie — retained here for 5 months from premiere." },
-  { title: "Shipwrecked: Nightmare at Sea", service: "netflix", serviceLabel: "Netflix", premiere: "2026-07-10", rt: null, desc: "Netflix original documentary feature. Original movie — retained here for 5 months from premiere." },
-  { title: "Nothing to Lose", service: "netflix", serviceLabel: "Netflix", premiere: "2026-07-08", rt: null, desc: "French-Belgian drama, Netflix original film. Original movie — retained here for 5 months from premiere." },
-  { title: "Voicemails for Isabelle", service: "netflix", serviceLabel: "Netflix", premiere: "2026-06-19", rt: null, desc: "Netflix original romantic comedy — was trending in Netflix's Top 10 for weeks but had been missed from this list until cross-checked against Trending Now this week. Original movie — retained here for 5 months from premiere." },
   { title: "Descendants: Wicked Wonderland", service: "disney", serviceLabel: "Disney+", premiere: "2026-07-17", rt: null, desc: "Disney Channel/Disney+ original movie in the Descendants franchise. Original movie — retained here for 5 months from premiere." },
   { title: "The Last House", service: "netflix", serviceLabel: "Netflix", premiere: "2026-08-07", rt: null, desc: "Sci-fi survival thriller directed by Louis Leterrier, starring Greta Lee and Wagner Moura as a family of four trapped inside their own home. Original movie — retained here for 5 months from premiere." },
   { title: "The Whisper Man", service: "netflix", serviceLabel: "Netflix", premiere: "2026-08-28", rt: null, desc: "Crime thriller based on Alex North's bestselling novel — a widowed crime writer searches for his abducted son. Original movie — retained here for 5 months from premiere." },
+  // ---- Added 2026-12-10 ----
+  { title: "Animals", service: "netflix", serviceLabel: "Netflix", premiere: "2026-10-09", rt: null, desc: "Ben Affleck thriller — a mayoral candidate and his wife race to pay a ransom after their son is kidnapped. Netflix original film (select theaters + Netflix Oct 9)." },
+  { title: "A Dog's Perfect Christmas", service: "netflix", serviceLabel: "Netflix", premiere: "2026-11-04", rt: null, desc: "Holiday film based on W. Bruce Cameron's novel. Netflix original movie." },
+  { title: "Way of the Warrior Kid", service: "apple", serviceLabel: "Apple TV+", premiere: "2026-11-20", rt: null, desc: "Chris Pratt and Jude Hill — Apple Original film (sources split between Nov 20 and Nov 25). #2 on Apple TV's movie chart." },
+  { title: "The Mosquito Bowl", service: "netflix", serviceLabel: "Netflix", premiere: "2026-11-25", rt: null, desc: "Peter Berg's WWII football drama. Netflix original film." },
+  { title: "Clashing Through the Snow", service: "prime", serviceLabel: "Prime Video", premiere: "2026-11-23", rt: null, desc: "Prime Video original holiday movie — #4 on Prime's movie chart." },
+  { title: "In a Holidaze", service: "netflix", serviceLabel: "Netflix", premiere: "2026-12-02", rt: null, desc: "Maddie Ziegler is stuck in a holiday time loop at her family's cabin; Rob Lowe co-stars. #2 on Netflix's movie chart." },
+  { title: "The Man With the Bag", service: "prime", serviceLabel: "Prime Video", premiere: "2026-12-02", rt: null, desc: "Santa (Arnold Schwarzenegger) recruits a thief (Alan Ritchson) for a Christmas Eve heist; Awkwafina co-stars. #2 on Prime's movie chart." },
+  { title: "Diary of a Wimpy Kid Christmas: The Getaway", service: "disney", serviceLabel: "Disney+", premiere: "2026-12-04", rt: null, desc: "The Heffleys flee the holidays for an island resort. Disney+ original animated movie — #2 on Disney+ overall." },
+  { title: "Bad Day", service: "netflix", serviceLabel: "Netflix", premiere: "2026-12-11", rt: null, desc: "Cameron Diaz as a single mom fighting to keep one promise to her daughter on the worst day of her life. Premieres tomorrow — move here once out (included now to save a step)." },
 ];
 
 const PREMIERES_JUNE = [
-  { date: "Sept 16", title: "Slow Horses S6", service: "apple", serviceLabel: "Apple TV+", desc: "Gary Oldman's spy drama returns — Episode 1 \"Circle of Life\" premieres today, weekly through Oct 21.", rt: null },
-  { date: "Sept 16", title: "Neagley", service: "prime", serviceLabel: "Prime Video", desc: "Jack Reacher spinoff following Frances Neagley premieres today.", rt: null },
-  { date: "Sept 15", title: "Agatha Christie's Tommy & Tuppence", service: "other", serviceLabel: "TBD", desc: "Contemporary adaptation — a detective duo (Josh Dylan, Antonia Thomas) fall in and out of love while solving mysteries. Imelda Staunton co-stars.", rt: null },
-  { date: "Sept 14", title: "Monster: The Lizzie Borden Story", service: "netflix", serviceLabel: "Netflix", desc: "Ryan Murphy and Ian Brennan's Emmy-winning true-crime anthology returns for its fourth installment.", rt: null },
-  { date: "Sept 14", title: "78th Primetime Emmy Awards", service: "other", serviceLabel: "NBC", desc: "Widow's Bay swept comedy with a record 14 wins; The Pitt repeated as Drama Series winner; Matthew Rhys became the first person to win lead actor in both comedy and limited series in the same year.", rt: null },
-  { date: "Sept 11", title: "Practical Magic 2", service: "other", serviceLabel: "Theaters", desc: "Sandra Bullock, Nicole Kidman, Stockard Channing and Dianne Wiest return for the final book in Alice Hoffman's tetralogy. 36% critics / 93% audience on RT — a big fan/critic split.", rt: 36 },
-  { date: "Sept 10", title: "Colin From Accounts — Final Season", service: "paramount", serviceLabel: "Paramount+", desc: "The Australian rom-com comedy begins its third and final season.", rt: null },
-  { date: "Sept 9", title: "The Paper S2", service: "peacock", serviceLabel: "Peacock", desc: "The Office spinoff mockumentary returns for its second season.", rt: null },
-  { date: "Sept 3", title: "The Gentlemen S2", service: "netflix", serviceLabel: "Netflix", desc: "Netflix's crime comedy returns — already renewed for Season 3 ahead of this premiere.", rt: null },
+  { date: "Dec 10", title: "The Murder of JonBenét Ramsey", service: "netflix", serviceLabel: "Netflix", desc: "Melissa McCarthy and Clive Owen lead Netflix's limited-series retelling — all episodes out today.", rt: null },
+  { date: "Dec 10", title: "Who the Hell Is Hamish?", service: "paramount", serviceLabel: "Paramount+", desc: "Dominic Cooper con-man drama, six-episode binge.", rt: null },
+  { date: "Dec 10", title: "Mix Tape", service: "amcplus", serviceLabel: "AMC+", desc: "Teresa Palmer and Jim Sturgess as former teen sweethearts reuniting 20 years later. Limited series finale Dec 31.", rt: null },
+  { date: "Dec 9", title: "Abbott Elementary & One Chicago — Fall Finales", service: "abc", serviceLabel: "ABC / NBC", desc: "Abbott Elementary, Chicago Med/Fire/P.D. all aired their last episodes of 2026; Scrubs wrapped Season 2. All return Jan 6–13.", rt: null },
+  { date: "Dec 8", title: "Only Murders in the Building S6", service: "hulu", serviceLabel: "Hulu", desc: "Two-episode premiere, then weekly.", rt: null },
+  { date: "Dec 8", title: "NCIS Franchise Fall Finales", service: "cbs", serviceLabel: "CBS", desc: "NCIS, NCIS: New York and NCIS: Origins aired their last 2026 episodes; all return Jan 12.", rt: null },
+  { date: "Dec 7", title: "C.B. Strike S5", service: "hbo", serviceLabel: "HBO", desc: "Two-episode premiere of the detective drama's fifth season.", rt: null },
+  { date: "Dec 4", title: "P-Valley — Final Season", service: "starz", serviceLabel: "Starz", desc: "Two-episode premiere of the final season.", rt: null },
+  { date: "Dec 4", title: "The Devil's Hour — Final Season", service: "prime", serviceLabel: "Prime Video", desc: "Five-episode final-season binge.", rt: null },
+  { date: "Dec 3", title: "Pride and Prejudice", service: "netflix", serviceLabel: "Netflix", desc: "Emma Corrin, Jack Lowden and Olivia Colman in Dolly Alderton's six-episode adaptation.", rt: null },
+  { date: "Dec 3", title: "Law & Order / SVU Fall Finales", service: "nbc", serviceLabel: "NBC", desc: "Both return Jan 7.", rt: null },
+  { date: "Dec 2", title: "Bad Monkey S2", service: "apple", serviceLabel: "Apple TV+", desc: "Vince Vaughn returns; already renewed for Season 3.", rt: null },
+  { date: "Dec 1", title: "Trinity", service: "netflix", serviceLabel: "Netflix", desc: "Gugu Mbatha-Raw and Richard Madden spy thriller — now Netflix's #1 show.", rt: null },
 ];
 
 const UPCOMING = [
-  { date: "Sept 17, 2026", title: "The Traitors: New Blood", service: "other", serviceLabel: "NBC", desc: "Civilian version of the hit format — everyday Americans compete at a Scottish castle for $250K. Alan Cumming hosts.", rt: null },
-  { date: "Sept 18, 2026", title: "MobLand S2", service: "paramount", serviceLabel: "Paramount+", desc: "Tom Hardy, Pierce Brosnan and Helen Mirren all return. Already renewed for Season 3.", rt: null },
-  { date: "Sept 18, 2026", title: "Best of the Best", service: "netflix", serviceLabel: "Netflix", desc: "Bollywood-fusion dance comedy co-written by Hasan Minhaj, starring Maitreyi Ramakrishnan.", rt: null },
-  { date: "Sept 18, 2026", title: "Resident Evil", service: "other", serviceLabel: "Theaters", desc: "New video-game adaptation opens in theaters.", rt: null },
-  { date: "Sept 23, 2026", title: "Brothers", service: "apple", serviceLabel: "Apple TV+", desc: "New Apple TV+ series premieres.", rt: null },
-  { date: "Sept 24, 2026", title: "American Horror Story: 13", service: "fx", serviceLabel: "FX/Disney+", desc: "An Avengers-style crossover pulling from across the anthology's run. Jessica Lange returns for her first AHS season since 2018, alongside Sarah Paulson, Evan Peters, Angela Bassett, Kathy Bates, Emma Roberts and more. Ryan Murphy directs the premiere himself.", rt: null },
-  { date: "Sept 24, 2026", title: "A Different World", service: "netflix", serviceLabel: "Netflix", desc: "New Netflix series premieres.", rt: null },
-  { date: "Sept 25, 2026", title: "Heart of the Beast", service: "other", serviceLabel: "Theaters", desc: "Brad Pitt plays a former Army Special Forces officer stranded in the Alaskan wilderness after a plane crash, with his retired combat dog. David Ayer directs; J.K. Simmons co-stars.", rt: null },
-  { date: "Sept 27, 2026", title: "Grimsburg S3", service: "fox", serviceLabel: "Fox", desc: "Jon Hamm's animated comedy returns as part of Fox's Animation Domination Sunday lineup.", rt: null },
-  { date: "Sept 29, 2026", title: "LEGO ONE PIECE", service: "netflix", serviceLabel: "Netflix", desc: "New animated series premieres.", rt: null },
-  { date: "Oct 6, 2026", title: "Bass x Machina", service: "netflix", serviceLabel: "Netflix", desc: "New Netflix series premiering October 6.", rt: null },
-  { date: "Oct 21, 2026", title: "Where's Wanda? S2", service: "apple", serviceLabel: "Apple TV+", desc: "Apple's dark comedy returns with one episode Oct 21, then weekly through Dec 9.", rt: null },
-  { date: "Dec 25, 2026", title: "Harry Potter and the Philosopher's Stone", service: "hbo", serviceLabel: "HBO Max", desc: "The long-awaited Harry Potter reboot begins Christmas Day on HBO Max.", rt: null },
+  { date: "Dec 11, 2026", title: "Percy Jackson S3 Finale", service: "disney", serviceLabel: "Disney+", desc: "Two-episode season finale.", rt: null },
+  { date: "Dec 11, 2026", title: "Garfield", service: "paramount", serviceLabel: "Paramount+", desc: "Lamorne Morris voices Garfield in a 17-episode animated binge.", rt: null },
+  { date: "Dec 11, 2026", title: "Timberlake", service: "apple", serviceLabel: "Apple TV+", desc: "Four-part Justin Timberlake docuseries, two-episode premiere.", rt: null },
+  { date: "Dec 15, 2026", title: "Sunshine Girls", service: "netflix", serviceLabel: "Netflix", desc: "10-episode teen series set at a California high school.", rt: null },
+  { date: "Dec 16, 2026", title: "Beast Games S3", service: "prime", serviceLabel: "Prime Video", desc: "'World Champions' edition, three-episode premiere.", rt: null },
+  { date: "Dec 17, 2026", title: "Ted: The Animated Series", service: "peacock", serviceLabel: "Peacock", desc: "Seth MacFarlane, Mark Wahlberg and Amanda Seyfried reunite; eight-episode binge.", rt: null },
+  { date: "Dec 17, 2026", title: "Unaccustomed Earth", service: "netflix", serviceLabel: "Netflix", desc: "Freida Pinto in an eight-episode drama about a tight-knit Indian American community.", rt: null },
+  { date: "Dec 18, 2026", title: "Frisco King", service: "paramount", serviceLabel: "Paramount+", desc: "Tulsa King spinoff — Samuel L. Jackson as a New Orleans gangster in suburban Frisco, Texas. Tulsa King S4 finale same day.", rt: null },
+  { date: "Dec 20, 2026", title: "The Gilded Age S4 Finale", service: "hbo", serviceLabel: "HBO", desc: "Season 4 wraps; Season 5 already ordered.", rt: null },
+  { date: "Dec 24, 2026", title: "Emily in Paris — Final Season", service: "netflix", serviceLabel: "Netflix", desc: "10-episode final-season binge.", rt: null },
+  { date: "Dec 25, 2026", title: "Harry Potter and the Philosopher's Stone", service: "hbo", serviceLabel: "HBO Max", desc: "HBO's Harry Potter series begins with a two-episode premiere Christmas Day.", rt: null },
+  { date: "Dec 30, 2026", title: "Anne Rice's Mayfair Witches S3", service: "amcplus", serviceLabel: "AMC", desc: "Season 3 premieres at 9pm.", rt: null },
+  { date: "Dec 31, 2026", title: "The Day", service: "paramount", serviceLabel: "Paramount+", desc: "Minnie Driver as a hostage negotiator; four-episode premiere.", rt: null },
+  { date: "Jan 5, 2027", title: "High Potential S3 / Will Trent S5", service: "abc", serviceLabel: "ABC", desc: "Both return Tuesday Jan 5 (Will Trent 8pm, High Potential 9pm).", rt: null },
+  { date: "Jan 5, 2027", title: "Doc (Midseason Return)", service: "fox", serviceLabel: "Fox", desc: "Returns Tuesday at 9pm.", rt: null },
+  { date: "Jan 6, 2027", title: "The Rookie S9", service: "abc", serviceLabel: "ABC", desc: "Season 9 premiere in a new Wednesday 9pm slot.", rt: null },
+  { date: "Jan 6, 2027", title: "Baywatch", service: "fox", serviceLabel: "Fox", desc: "The Baywatch continuation premieres.", rt: null },
+  { date: "Jan 6, 2027", title: "The Wanted Man", service: "apple", serviceLabel: "Apple TV+", desc: "New series, two-episode premiere.", rt: null },
+  { date: "Jan 7, 2027", title: "The Pitt S3", service: "hbo", serviceLabel: "HBO Max", desc: "15 episodes weekly from Jan 7, 9pm ET; finale around April.", rt: null },
+  { date: "Jan 7, 2027", title: "9-1-1, 9-1-1: Nashville, Grey's Anatomy", service: "abc", serviceLabel: "ABC", desc: "ABC's Thursday lineup returns.", rt: null },
+  { date: "Jan 7, 2027", title: "Law & Order / SVU", service: "nbc", serviceLabel: "NBC", desc: "NBC's Thursday lineup returns.", rt: null },
+  { date: "Jan 20, 2027", title: "Ahsoka S2", service: "disney", serviceLabel: "Disney+", desc: "Season 2 premieres.", rt: null },
+  { date: "Jan 21, 2027", title: "Ginny & Georgia S4", service: "netflix", serviceLabel: "Netflix", desc: "Season 4 premieres.", rt: null },
+  { date: "Jan 21, 2027", title: "Matlock S3 / Ghosts S6", service: "cbs", serviceLabel: "CBS", desc: "Both return Thursday Jan 21.", rt: null },
+  { date: "Jan 22, 2027", title: "Neuromancer", service: "apple", serviceLabel: "Apple TV+", desc: "William Gibson adaptation, two-episode premiere.", rt: null },
+  { date: "Jan 27, 2027", title: "She's Fine", service: "apple", serviceLabel: "Apple TV+", desc: "Elizabeth Banks comedy.", rt: null },
 ];
 
 const FALL_NEW_SHOWS = [
@@ -646,7 +690,7 @@ const FALL_NEW_SHOWS = [
   { title: "The Rockford Files", network: "nbc", net: "NBC", slot: "Thu 8pm", premiere: "Midseason TBD", cast: "David Boreanaz, Michaela McManus, Jacki Weaver", desc: "Newly paroled PI James Rockford back in L.A." },
   { title: "The Rookie: North", network: "abc", net: "ABC", slot: "TBD", premiere: "Midseason TBD", cast: "Jay Ellis, Chris Sullivan, Karen Fukuhara", desc: "Rookie cop joins Pierce County PD after a home invasion." },
   { title: "The Interrogator", network: "fox", net: "Fox", slot: "TBD", premiere: "Midseason TBD", cast: "Stephen Fry, Jenna Elfman", desc: "Ex-MI6 agent leads a team extracting info from dangerous criminals." },
-  { title: "Baywatch", network: "fox", net: "Fox", slot: "TBD", premiere: "Jan 2027", cast: "Stephen Amell, Shay Mitchell, Hassie Harrison", desc: "Hobie Buchannon (Amell) runs Baywatch. Livvy Dunne guest stars." },
+  { title: "Baywatch", network: "fox", net: "Fox", slot: "TBD", premiere: "Jan 6, 2027", cast: "Stephen Amell, Shay Mitchell, Hassie Harrison", desc: "Hobie Buchannon (Amell) runs Baywatch. Livvy Dunne guest stars." },
   { title: "Sunset P.I.", network: "nbc", net: "NBC", slot: "Mon 8:30pm", premiere: "Feb 2027", cast: "Jake Johnson, Jane Levy, Keith David", desc: "L.A. private eye comedy in the tradition of Philip Marlowe." },
   { title: "Wordle", network: "nbc", net: "NBC", slot: "TBD", premiere: "Midseason TBD", cast: "Savannah Guthrie (host)", desc: "Game show based on the New York Times word puzzle phenomenon." },
   { title: "Marriage Market", network: "fox", net: "Fox", slot: "TBD", premiere: "Midseason TBD", cast: "Whitney Cummings (host)", desc: "Real singles let family members choose their partners." },
@@ -674,49 +718,58 @@ const FALL_NEW_SHOWS = [
   { title: "Brothers", network: "apple", net: "Apple TV+", slot: "Streaming", premiere: "Sep 23, 2026", cast: "TBD", desc: "New Apple TV+ series." },
   { title: "A Different World", network: "netflix", net: "Netflix", slot: "Streaming", premiere: "Sep 24, 2026", cast: "TBD", desc: "New Netflix series." },
   { title: "LEGO ONE PIECE", network: "netflix", net: "Netflix", slot: "Streaming", premiere: "Sep 29, 2026", cast: "TBD", desc: "New animated series." },
+  // ---- Added 2026-12-10 ----
+  { title: "Trinity", network: "netflix", net: "Netflix", slot: "Streaming", premiere: "Dec 1, 2026", cast: "Gugu Mbatha-Raw, Richard Madden", desc: "Seven-episode naval/political thriller." },
+  { title: "Pride and Prejudice", network: "netflix", net: "Netflix", slot: "Streaming", premiere: "Dec 3, 2026", cast: "Emma Corrin, Jack Lowden, Olivia Colman", desc: "Dolly Alderton's six-episode Austen adaptation." },
+  { title: "Ted: The Animated Series", network: "peacock", net: "Peacock", slot: "Streaming", premiere: "Dec 17, 2026", cast: "Seth MacFarlane, Mark Wahlberg, Amanda Seyfried", desc: "Eight-episode animated sequel series." },
+  { title: "Frisco King", network: "paramount", net: "Paramount+", slot: "Streaming", premiere: "Dec 18, 2026", cast: "Samuel L. Jackson", desc: "Tulsa King spinoff — a New Orleans gangster lands in Frisco, Texas." },
+  { title: "Harry Potter", network: "hbo", net: "HBO Max", slot: "Streaming", premiere: "Dec 25, 2026", cast: "TBD", desc: "HBO's series adaptation begins with Philosopher's Stone, two-episode premiere." },
+  { title: "The Wanted Man", network: "apple", net: "Apple TV+", slot: "Streaming", premiere: "Jan 6, 2027", cast: "TBD", desc: "Two-episode premiere." },
+  { title: "Neuromancer", network: "apple", net: "Apple TV+", slot: "Streaming", premiere: "Jan 22, 2027", cast: "TBD", desc: "William Gibson adaptation, two-episode premiere." },
+  { title: "She's Fine", network: "apple", net: "Apple TV+", slot: "Streaming", premiere: "Jan 27, 2027", cast: "Elizabeth Banks", desc: "New comedy." },
 ];
 
 const FALL_RETURNING = [
   // ABC
   { title: "Dancing with the Stars", network: "abc", net: "ABC", slot: "Mon 8pm", notes: "Returns Fall" },
-  { title: "9-1-1", network: "abc", net: "ABC", slot: "Thu 8pm", notes: "Returns Fall" },
-  { title: "9-1-1: Nashville", network: "abc", net: "ABC", slot: "Thu 9pm", notes: "Returns Fall — spinoff" },
-  { title: "Grey's Anatomy", network: "abc", net: "ABC", slot: "Thu 10pm", notes: "Returns Fall — S23" },
-  { title: "High Potential", network: "abc", net: "ABC", slot: "Tue 10pm", notes: "Returns Fall — S2" },
-  { title: "9-1-1", network: "abc", net: "ABC", slot: "Wed 8pm", notes: "Returns Fall" },
-  { title: "Abbott Elementary", network: "abc", net: "ABC", slot: "Wed 9pm", notes: "Returns Fall" },
+  { title: "9-1-1", network: "abc", net: "ABC", slot: "Thu 8pm", notes: "Returns Thu Jan 7, 2027" },
+  { title: "9-1-1: Nashville", network: "abc", net: "ABC", slot: "Thu 9pm", notes: "Returns Thu Jan 7, 2027" },
+  { title: "Grey's Anatomy", network: "abc", net: "ABC", slot: "Thu 10pm", notes: "Returns Thu Jan 7, 2027" },
+  { title: "High Potential", network: "abc", net: "ABC", slot: "Tue 10pm", notes: "S3 premieres Tue Jan 5, 2027 (9pm)" },
+  { title: "9-1-1", network: "abc", net: "ABC", slot: "Wed 8pm", notes: "Returns Thu Jan 7, 2027" },
+  { title: "Abbott Elementary", network: "abc", net: "ABC", slot: "Wed 9pm", notes: "Fall finale Dec 9 — returns Wed Jan 13, 2027" },
   { title: "Doctor Odyssey", network: "abc", net: "ABC", slot: "Thu 9pm", notes: "Returns Fall" },
-  { title: "The Rookie", network: "abc", net: "ABC", slot: "Tue 10pm", notes: "Midseason — returns ~Jan 2027" },
-  { title: "Will Trent", network: "abc", net: "ABC", slot: "Tue 8pm", notes: "Midseason — returns ~Jan 2027 — S5" },
+  { title: "The Rookie", network: "abc", net: "ABC", slot: "Tue 10pm", notes: "S9 premieres Wed Jan 6, 2027 (9pm, new night)" },
+  { title: "Will Trent", network: "abc", net: "ABC", slot: "Tue 8pm", notes: "S5 premieres Tue Jan 5, 2027 (8pm)" },
   // CBS
-  { title: "NCIS", network: "cbs", net: "CBS", slot: "Mon 9pm", notes: "Returns Fall" },
-  { title: "FBI", network: "cbs", net: "CBS", slot: "Tue 8pm", notes: "Returns Fall" },
+  { title: "NCIS", network: "cbs", net: "CBS", slot: "Mon 9pm", notes: "Returns Tue Jan 12, 2027" },
+  { title: "FBI", network: "cbs", net: "CBS", slot: "Tue 8pm", notes: "Returns Mon Jan 25, 2027 (9pm, new time)" },
   { title: "FBI: International", network: "cbs", net: "CBS", slot: "Tue 9pm", notes: "Returns Fall" },
   { title: "FBI: Most Wanted", network: "cbs", net: "CBS", slot: "Tue 10pm", notes: "Returns Fall" },
-  { title: "Survivor", network: "cbs", net: "CBS", slot: "Wed 8pm", notes: "Returns Fall — S49" },
-  { title: "The Amazing Race", network: "cbs", net: "CBS", slot: "Wed 10pm", notes: "Returns Fall" },
-  { title: "Tracker", network: "cbs", net: "CBS", slot: "Sun 8pm", notes: "Returns Fall — S3" },
-  { title: "NCIS: Origins", network: "cbs", net: "CBS", slot: "Mon 10pm", notes: "Returns Fall" },
+  { title: "Survivor", network: "cbs", net: "CBS", slot: "Wed 8pm", notes: "S51 finale Dec 16" },
+  { title: "The Amazing Race", network: "cbs", net: "CBS", slot: "Wed 10pm", notes: "S39 finale Dec 9 — renewed for S40" },
+  { title: "Tracker", network: "cbs", net: "CBS", slot: "Sun 8pm", notes: "Returns Sun Jan 17, 2027" },
+  { title: "NCIS: Origins", network: "cbs", net: "CBS", slot: "Mon 10pm", notes: "Returns Tue Jan 12, 2027" },
   // FOX
-  { title: "The Simpsons", network: "fox", net: "Fox", slot: "Sun 8pm", notes: "Season 38" },
-  { title: "Family Guy", network: "fox", net: "Fox", slot: "Sun 9:30pm", notes: "Midseason" },
-  { title: "Bob's Burgers", network: "fox", net: "Fox", slot: "Sun 9pm", notes: "Midseason" },
-  { title: "Doc", network: "fox", net: "Fox", slot: "Tue 9pm", notes: "Returns Fall" },
-  { title: "Animal Control", network: "fox", net: "Fox", slot: "Wed 9pm", notes: "Returns Fall" },
-  { title: "Grimsburg", network: "fox", net: "Fox", slot: "Sun 9:30pm", notes: "Season 3 — Sep 27, 2026" },
+  { title: "The Simpsons", network: "fox", net: "Fox", slot: "Sun 8pm", notes: "Midseason finale Dec 27 — returns Feb 2027" },
+  { title: "Family Guy", network: "fox", net: "Fox", slot: "Sun 9:30pm", notes: "S25 premieres Feb 2027" },
+  { title: "Bob's Burgers", network: "fox", net: "Fox", slot: "Sun 9pm", notes: "S17 premieres Feb 2027" },
+  { title: "Doc", network: "fox", net: "Fox", slot: "Tue 9pm", notes: "Returns Tue Jan 5, 2027" },
+  { title: "Animal Control", network: "fox", net: "Fox", slot: "Wed 9pm", notes: "S5 finale Dec 27 — pending renewal" },
+  { title: "Grimsburg", network: "fox", net: "Fox", slot: "Sun 9:30pm", notes: "S3 finale Dec 27 — pending renewal" },
   // NBC
-  { title: "Chicago Med", network: "nbc", net: "NBC", slot: "Wed 8pm", notes: "Returns Oct 7" },
-  { title: "Chicago Fire", network: "nbc", net: "NBC", slot: "Wed 9pm", notes: "Returns Oct 7" },
-  { title: "Chicago P.D.", network: "nbc", net: "NBC", slot: "Wed 10pm", notes: "Returns Oct 7" },
-  { title: "Law & Order", network: "nbc", net: "NBC", slot: "Thu 8pm", notes: "Returns Oct 8" },
-  { title: "Law & Order: SVU", network: "nbc", net: "NBC", slot: "Thu 9pm", notes: "Returns Oct 8 — S28" },
+  { title: "Chicago Med", network: "nbc", net: "NBC", slot: "Wed 8pm", notes: "Returns Wed Jan 6, 2027" },
+  { title: "Chicago Fire", network: "nbc", net: "NBC", slot: "Wed 9pm", notes: "Returns Wed Jan 6, 2027" },
+  { title: "Chicago P.D.", network: "nbc", net: "NBC", slot: "Wed 10pm", notes: "Returns Wed Jan 6, 2027" },
+  { title: "Law & Order", network: "nbc", net: "NBC", slot: "Thu 8pm", notes: "Returns Thu Jan 7, 2027" },
+  { title: "Law & Order: SVU", network: "nbc", net: "NBC", slot: "Thu 9pm", notes: "Returns Thu Jan 7, 2027" },
   { title: "Law & Order: Organized Crime", network: "nbc", net: "NBC", slot: "Thu 10pm", notes: "Returns Fall" },
   { title: "America's Got Talent", network: "nbc", net: "NBC", slot: "Tue 8pm", notes: "Summer/Fall — S21" },
   { title: "American Ninja Warrior", network: "nbc", net: "NBC", slot: "Mon 9pm", notes: "Returns Summer" },
   { title: "The Ultimatum: Marry or Move On", network: "netflix", net: "Netflix", slot: "Streaming", notes: "Season 4 — Jul 15, 2026" },
   { title: "King of the Hill", network: "hulu", net: "Hulu", slot: "Streaming", notes: "Season 15 — Jul 20, 2026" },
   { title: "Batman: Caped Crusader", network: "prime", net: "Prime Video", slot: "Streaming", notes: "Season 2 — Jul 31, 2026" },
-  { title: "Ted Lasso", network: "apple", net: "Apple TV+", slot: "Streaming", notes: "Season 4 — Aug 5, 2026" },
+  { title: "Ted Lasso", network: "apple", net: "Apple TV+", slot: "Streaming", notes: "S4 complete — renewed for S5" },
   { title: "One Hundred Years of Solitude", network: "netflix", net: "Netflix", slot: "Streaming", notes: "Season 2, final season — Aug 5, 2026" },
   { title: "1670", network: "netflix", net: "Netflix", slot: "Streaming", notes: "Season 3 — Aug 5, 2026" },
   { title: "Reacher", network: "prime", net: "Prime Video", slot: "Streaming", notes: "Season 4 — Aug 12, 2026" },
@@ -726,18 +779,29 @@ const FALL_RETURNING = [
   { title: "The Gentlemen", network: "netflix", net: "Netflix", slot: "Streaming", notes: "Season 2 — returned Sep 3, 2026; renewed for S3" },
   { title: "The Paper", network: "peacock", net: "Peacock", slot: "Streaming", notes: "Season 2 — returned Sep 9, 2026" },
   { title: "Zombies: The Re-Animated Series", network: "disney", net: "Disney+", slot: "Streaming", notes: "Season 2 — Sep 13, 2026" },
-  { title: "Slow Horses", network: "apple", net: "Apple TV+", slot: "Streaming", notes: "Season 6 — returns Sep 16, 2026; already renewed through S8" },
+  { title: "Slow Horses", network: "apple", net: "Apple TV+", slot: "Streaming", notes: "S6 ran Sept 16 – Oct 21 — renewed through S10" },
   { title: "MobLand", network: "paramount", net: "Paramount+", slot: "Streaming", notes: "Season 2 — Sep 18, 2026; Tom Hardy, Pierce Brosnan, Helen Mirren all back; renewed for S3" },
   { title: "American Horror Story", network: "fx", net: "FX/Disney+", slot: "Streaming", notes: "Season 13 — Sep 24, 2026; Avengers-style crossover with Jessica Lange's return" },
   { title: "Outlander: Blood of My Blood", network: "starz", net: "Starz", slot: "Streaming", notes: "Season 2 — Sep 18, 2026" },
   { title: "Vampirina: Teenage Vampire", network: "disney", net: "Disney+", slot: "Streaming", notes: "Season 2 — Sep 30, 2026" },
   { title: "It's Always Sunny in Philadelphia", network: "fx", net: "FX/Hulu", slot: "Streaming", notes: "Season 18 — returned Aug 17, 2026 (expanded 10-ep season)" },
-  { title: "Where's Wanda?", network: "apple", net: "Apple TV+", slot: "Streaming", notes: "Season 2 — Oct 21, 2026" },
+  { title: "Where's Wanda?", network: "apple", net: "Apple TV+", slot: "Streaming", notes: "S2 ran Oct 21 – Dec 9" },
+  // ---- Added 2026-12-10 ----
+  { title: "The Pitt", network: "hbo", net: "HBO Max", slot: "Thu 9pm", notes: "S3 premieres Jan 7, 2027 — 15 episodes weekly" },
+  { title: "Ahsoka", network: "disney", net: "Disney+", slot: "Streaming", notes: "S2 premieres Jan 20, 2027" },
+  { title: "Ginny & Georgia", network: "netflix", net: "Netflix", slot: "Streaming", notes: "S4 premieres Jan 21, 2027" },
+  { title: "Matlock", network: "cbs", net: "CBS", slot: "Thu 10pm", notes: "S3 premieres Jan 21, 2027" },
+  { title: "Ghosts", network: "cbs", net: "CBS", slot: "Thu 8:30pm", notes: "S6 premieres Jan 21, 2027" },
+  { title: "Emily in Paris", network: "netflix", net: "Netflix", slot: "Streaming", notes: "Final season drops Dec 24, 2026" },
+  { title: "Marshals", network: "cbs", net: "CBS", slot: "Sun 8pm", notes: "Returns Sun Jan 17, 2027" },
 ];
 
 const MOVIES_IN_THEATERS = [
-  { title: "Practical Magic 2", opened: "2026-09-11", rt: 36, genre: "Comedy/Fantasy", pop: 10 },
-  { title: "Spider-Man: Brand New Day", opened: "2026-07-31", rt: 90, genre: "Action/Superhero", pop: 9 },
+  { title: "The Hunger Games: Sunrise on the Reaping", opened: "2026-11-20", rt: null, genre: "Action/Sci-Fi", pop: 10 },
+  { title: "Focker In-Law", opened: "2026-11-25", rt: null, genre: "Comedy", pop: 8 },
+  { title: "Violent Night 2", opened: "2026-12-04", rt: null, genre: "Action/Comedy", pop: 8 },
+  { title: "Behemoth!", opened: "2026-12-04", rt: null, genre: "Drama", pop: 6 },
+  { title: "Ray Gunn", opened: "2026-12-04", rt: null, genre: "Animation/Noir", pop: 6 },
 ];
 // Note: The Odyssey, The Invite, Evil Dead Burn, Moana (Live-Action) and Minions & Monsters (all
 // opened by mid-July) dripped off this list this week — well past a typical 8-12 week theatrical
@@ -748,65 +812,79 @@ const MOVIES_IN_THEATERS = [
 // only two confirmed current wide releases were verified; worth a closer look next run.
 
 const MOVIE_PREMIERES = [
-  { date: "Sept 18", title: "Resident Evil", genre: "Action/Horror", rt: null, desc: "New video-game adaptation opens in theaters.", studio: "Theatrical" },
-  { date: "Sept 18", title: "Best of the Best (Netflix)", genre: "Comedy", rt: null, desc: "Two childhood best friends join UCLA's competitive Bollywood-fusion dance team. Maitreyi Ramakrishnan, Priyanka Kedia star; co-written by Hasan Minhaj.", studio: "Netflix" },
-  { date: "Sept 25", title: "Heart of the Beast", genre: "Adventure/Thriller", rt: null, desc: "Brad Pitt plays a former Army Special Forces officer stranded in the Alaskan wilderness with his retired combat dog after a plane crash. David Ayer directs; J.K. Simmons co-stars.", studio: "Theatrical" },
+  { date: "Dec 11", title: "The Debut", genre: "Musical Comedy", rt: null, desc: "Jesse Eisenberg directs Julianne Moore and Paul Giamatti in an A24 community-theater comedy.", studio: "A24" },
+  { date: "Dec 11", title: "Ink", genre: "Drama", rt: null, desc: "Danny Boyle's tabloid origin story — Jack O'Connell and Guy Pearce. Select theaters, then Netflix Jan 8.", studio: "Netflix (limited theatrical)" },
+  { date: "Dec 18", title: "Avengers: Doomsday", genre: "Action/Superhero", rt: null, desc: "Robert Downey Jr.'s Doctor Doom vs. multiple Avengers teams, the X-Men and the Fantastic Four.", studio: "Marvel Studios" },
+  { date: "Dec 18", title: "Dune: Part Three", genre: "Sci-Fi", rt: null, desc: "Denis Villeneuve concludes his trilogy, adapting Dune Messiah.", studio: "Warner Bros." },
+  { date: "Dec 18", title: "Ray Gunn (Netflix)", genre: "Animation", rt: null, desc: "Brad Bird's retro-noir — Sam Rockwell and Scarlett Johansson. Streams on Netflix after its Dec 4 limited theatrical run.", studio: "Netflix" },
+  { date: "Dec 23", title: "The Angry Birds Movie 3", genre: "Animation", rt: null, desc: "Red and Silver are parents of three teen birds.", studio: "Paramount" },
+  { date: "Dec 23", title: "The Further Mis-Adventures of Cliff Booth (Netflix)", genre: "Drama", rt: null, desc: "Brad Pitt returns as Cliff Booth in 1977 Los Angeles.", studio: "Netflix" },
+  { date: "Dec 23", title: "Shrek 5", genre: "Animation", rt: null, desc: "Listed by Box Office Mojo for Dec 23 — verify date.", studio: "Universal" },
+  { date: "Dec 25", title: "Jumanji: Open World", genre: "Adventure/Comedy", rt: null, desc: "The avatars enter the real world. (One listing shows Dec 11 — Slashfilm says Dec 25.)", studio: "Sony" },
+  { date: "Dec 25", title: "Artificial", genre: "Drama", rt: null, desc: "Luca Guadagnino's OpenAI drama — Andrew Garfield as Sam Altman.", studio: "Neon" },
+  { date: "Dec 25", title: "Werwulf", genre: "Horror", rt: null, desc: "Robert Eggers' Middle-English werewolf film — Aaron Taylor-Johnson, Lily-Rose Depp, Willem Dafoe.", studio: "Focus Features" },
 ];
 
 const NEWS = [
   {
-    tag: "news", tagLabel: "Emmys",
-    date: "Sept 14, 2026",
-    title: "Widow's Bay Sets an All-Time Emmy Record; The Pitt Repeats as Drama Champ",
-    body: "Apple TV+'s comedy-horror newcomer Widow's Bay swept the 78th Primetime Emmy Awards with 14 total wins out of 19 nominations — the most ever by a comedy series — including Outstanding Comedy Series, lead actor Matthew Rhys, and supporting wins for Kate O'Flynn and Stephen Root. Rhys made history as the first person to win lead actor in both a comedy and a limited series/movie in the same year (for HBO's DTF St. Louis, which also won Outstanding Limited Series). The Pitt repeated as Outstanding Drama Series, with Noah Wyle winning Lead Actor in Drama again. Jean Smart won her 8th career Emmy for Hacks, and Pluribus's Rhea Seehorn took home her first-ever Emmy for Lead Actress in a Drama.",
-    source: "hollywoodreporter"
+    tag: "renewal",
+    tagLabel: "Renewals",
+    date: "Dec 9, 2026",
+    title: "Netflix Renews Black Doves for Season 3",
+    body: "Keira Knightley's spy thriller is coming back for a third season, TVLine reported exclusively this week. It's one of several late-year renewals: The Body (Netflix) got Season 2 and CBS renewed The Amazing Race for Season 40.",
+    source: "tvline",
   },
   {
-    tag: "renewal", tagLabel: "Renewals",
-    date: "Sept 16, 2026",
-    title: "Interview With the Vampire Officially Renewed for Season 4 — Retitled Queen of the Damned",
-    body: "AMC has renewed Interview With the Vampire for a fourth season, titled Anne Rice's Queen of the Damned, centered on Sheila Atim's Akasha (introduced in Season 3). Hannah Moscovitch takes over as showrunner; the season is expected around 2028. The renewal comes alongside a busy stretch of other confirmations: Slow Horses was renewed through Season 8 (adapting Clown Town) even as Season 6 premieres today, MobLand landed a Season 3 pickup at Paramount+ ahead of its Sept 18 Season 2 return, and Netflix's The Gentlemen was renewed for Season 3 just before Season 2 dropped.",
-    source: "tvline"
+    tag: "renewal",
+    tagLabel: "Renewals",
+    date: "Dec 3, 2026",
+    title: "CBS Picks Up NCIS: New York and Cupertino for Season 2",
+    body: "Both CBS freshmen are coming back. NCIS: New York (LL Cool J, Scott Caan) and Cupertino are both on Pat's My List from the fall preview. Cupertino moves to Sundays at 10pm when it returns Jan 17.",
+    source: "tvline",
   },
   {
-    tag: "cancel", tagLabel: "Cancellations",
-    date: "Sept 2026",
-    title: "Spider-Noir Canceled Despite Leading Prime Video's Emmy Haul",
-    body: "Prime Video canceled Nicolas Cage's Spider-Man Noir series Spider-Noir after one season — despite it earning 11 Emmy nominations, the streamer's most for any show this year. Also canceled this month: Netflix's Ransom Canyon (Josh Duhamel, Minka Kelly) after two seasons, and Peacock's crime drama M.I.A. after one. Starz's P-Valley was given an announced end date with its upcoming third season rather than a sudden cancellation.",
-    source: "tvline"
+    tag: "renewal",
+    tagLabel: "Renewals",
+    date: "Late Nov 2026",
+    title: "Ted Lasso, Rings of Power, Bad Monkey and Slow Horses All Get More Seasons",
+    body: "Apple renewed Ted Lasso for Season 5 after the Lady Greyhounds season, and Bad Monkey for Season 3 just as Season 2 premiered. Slow Horses was renewed through Season 10, with S7 and S8 still to come. Prime Video renewed The Rings of Power for Season 4 right after Season 3 wrapped Nov 25. HBO also renewed The Gilded Age for Season 5.",
+    source: "tvline",
   },
   {
-    tag: "premiere", tagLabel: "Finales",
-    date: "Aug 9 – Sept 1, 2026",
-    title: "A Wave of Big Finales: House of the Dragon, Silo, Power Book III and Reacher All Close Out Seasons",
-    body: "House of the Dragon's Season 3 finale (Aug 9) left King's Landing in ruins after the Battle of Tumbleton; HBO has confirmed Season 4 as the final season, no date yet. Silo's Season 3 finale wrapped around Sept 1 with Juliette declaring war on Silo 1 — Apple TV+ has already dated the final Season 4 for July 9, 2027. Power Book III: Raising Kanan closed its five-season run Aug 7 with Raq's death, setting up spinoff Power: Origins. And Reacher's fourth season (93% RT) wraps its weekly rollout today, Sept 16.",
-    source: "tvline"
+    tag: "news",
+    tagLabel: "Return Dates",
+    date: "Nov 25, 2026",
+    title: "The Pitt Season 3 Sets Jan. 7 Premiere",
+    body: "HBO Max's Emmy-winning medical drama returns Thursday, Jan. 7 at 9pm ET with 15 weekly episodes running into April. It's part of a packed first week of January: High Potential, Will Trent, The Rookie, Baywatch, 9-1-1, Grey's Anatomy and both Law & Orders all return Jan. 5–7.",
+    source: "tvline",
   },
   {
-    tag: "premiere", tagLabel: "This Week",
-    date: "Sept 16, 2026",
-    title: "Slow Horses and Neagley Both Premiere Today",
-    body: "Apple TV+'s Slow Horses returns for Season 6 (early access dropped last night), while Prime Video launches the Reacher spinoff Neagley, following Frances Neagley. Both arrive the same week American Horror Story's 13th season (an Avengers-style crossover bringing back Jessica Lange) gears up for its Sept 24 premiere, and MobLand's Tom Hardy/Pierce Brosnan/Helen Mirren trio return Sept 18.",
-    source: "tvline"
+    tag: "news",
+    tagLabel: "Delays",
+    date: "Dec 8, 2026",
+    title: "Landman Season 3 Pushed to 2027",
+    body: "Production delays mean Taylor Sheridan's Landman won't make its usual November slot; Paramount+ hasn't set a date. Separately, Netflix says The Night Agent's fourth and final season (filming done) will premiere in 2027.",
+    source: "tvline",
   },
   {
-    tag: "news", tagLabel: "Box Office",
-    date: "Sept 11, 2026",
-    title: "Practical Magic 2 Splits Critics and Audiences",
-    body: "The Sandra Bullock/Nicole Kidman legacy sequel opened to a rough 36% critics' score on Rotten Tomatoes but a 93% verified-audience score — one of the widest critic/audience gaps of the year. Spider-Man: Brand New Day, still charting six weeks after its July 31 opening, remains the summer's biggest success story with a 90% critics' score and a series-best 98% audience score.",
-    source: "rottentomatoes"
+    tag: "news",
+    tagLabel: "Box Office",
+    date: "Dec 5–7, 2026",
+    title: "Sunrise on the Reaping Three-Peats as Violent Night 2 Opens Soft",
+    body: "The Hunger Games prequel stayed No. 1 for a third weekend with about $21M (down 63%), ahead of Focker In-Law in its second weekend (~$9.3M). Violent Night 2 opened below expectations. The weekend was quiet ahead of Avengers: Doomsday and Dune: Part Three opening against each other Dec 18.",
+    source: "rottentomatoes",
   },
 ];
 
 const TRENDING = [
-  { service: "netflix", label: "Netflix", snapshot: "Sep 15, 2026", top10: ["Why Did I Get Married Again?", "Puss in Boots: The Last Wish", "Those Who Wish Me Dead", "The Whisper Man", "Turning Point: Generation 9/11", "Contraband", "Untold: Mr. T — I Pity The Fool", "Shark Tale", "The Angry Birds Movie 2", "Why Did I Get Married Too?"] },
-  { service: "prime", label: "Prime Video", snapshot: "Sep 15, 2026", top10: ["Drawn Together", "The Runner", "Good Fortune", "The Last Sunrise", "Icefall", "The Passenger", "The Mummy (2017)", "The Amateur", "Masters of the Universe", "Damaged"] },
-  { service: "disney", label: "Disney+", snapshot: "Sep 15, 2026", top10: ["The Mandalorian and Grogu", "Coraline", "ParaNorman", "The Devil Wears Prada 2", "Avengers: Infinity War", "Avatar: Fire and Ash", "Avengers: Endgame", "Spider-Man: No Way Home", "The Avengers", "Avengers: Age of Ultron"] },
-  { service: "hbo", label: "Max", snapshot: "Sep 16, 2026", top10: ["Supergirl", "Fuze", "Practical Magic", "The Craft", "The Revenant", "The Last Samurai", "Miss Congeniality", "Band of Brothers: Legacy", "Horton Hears a Who!", "Beetlejuice"] },
-  { service: "apple", label: "Apple TV+", snapshot: "Sep 15, 2026", top10: ["Mayday", "Troy", "Zero Dark Thirty", "The Dink", "Master and Commander: The Far Side of the World", "I, Robot", "F1", "Superbad", "War of the Worlds", "The Gorge"] },
-  { service: "paramount", label: "Paramount+", snapshot: "Sep 16, 2026", top10: ["The Get Out", "Scary Movie", "Passenger", "Homestead", "Fist Fight", "Scary Movie (Extended Cut)", "Joe Dirt", "Driver's Ed", "300", "Top Gun: Maverick"] },
-  { service: "peacock", label: "Peacock", snapshot: "Sep 15, 2026", top10: ["Home", "Twilight", "The SpongeBob SquarePants Movie", "The Twilight Saga: New Moon", "The Super Mario Galaxy Movie", "The Twilight Saga: Breaking Dawn – Part 1", "A Cinderella Story", "The Addams Family", "Horrible Bosses", "The Purge"] },
-  { service: "hulu", label: "Hulu", snapshot: "Sep 15, 2026", top10: ["Coraline", "The Devil Wears Prada 2", "The Accountant²", "Rich Flu", "Busboys", "Inglourious Basterds", "Desert Warrior", "Nine to Five", "Ready or Not 2: Here I Come", "Ratatouille"] },
+  { service: "netflix", label: "Netflix", snapshot: "Dec 9, 2026", top10: ["The Grinch", "In a Holidaze", "The Peanuts Movie", "The Super Mario Galaxy Movie", "Gifted", "The Kitchen", "Shrek", "The Heat", "Three Identical Strangers", "The Secret Life of Bees"] },
+  { service: "prime", label: "Prime Video", snapshot: "Dec 9, 2026", top10: ["Shelter", "The Man With the Bag", "Elf", "Clashing Through the Snow", "Red One", "Total Recall", "Boneyard", "An Unexpected Christmas Plan", "Candy Cane Lane", "Lee Cronin's The Mummy"] },
+  { service: "disney", label: "Disney+", snapshot: "Dec 9, 2026", top10: ["Home Alone", "Home Alone 2: Lost in New York", "Diary of a Wimpy Kid Christmas: The Getaway", "The Santa Clause", "Toy Story 5", "The Polar Express", "The Dog Stars", "Mickey's Home Alone", "On the Fort Day of Christmas: A Bob's Burgers Holiday Short", "The Santa Clause 2"] },
+  { service: "hbo", label: "Max", snapshot: "Dec 9, 2026", top10: ["The End of Oak Street", "Elf", "Dune", "My Brother's Killer", "Dune: Part Two", "I Want Your Sex", "National Lampoon's Christmas Vacation", "Christmas with the Kranks", "Seized", "The Polar Express"] },
+  { service: "apple", label: "Apple TV+", snapshot: "Dec 9, 2026", top10: ["A Charlie Brown Christmas", "Way of the Warrior Kid", "Snoopy Presents: 12 Days of Snoopy", "Fraggle Rock: A Holiday Gift", "Spirited", "The Nice Guys", "Mayday", "Austin Powers: International Man of Mystery", "Interstellar", "Get Smart"] },
+  { service: "paramount", label: "Paramount+", snapshot: "Dec 9, 2026", top10: ["By Any Means", "The Deputy", "Frosty the Snowman", "Bad Santa", "Santa Claus Is Comin' to Town", "One Mile: Chapter One", "One Mile: Chapter Two", "The Family", "SpongeBob SquarePants: Merry Christmas, Mr. Plankton", "Bad Santa 2"] },
+  { service: "peacock", label: "Peacock", snapshot: "Dec 9, 2026", top10: ["One Night Only", "Sense and Sensibility", "Heal with The Princess of Wales", "The Hunger Games: Catching Fire", "The Hunger Games: Mockingjay – Part 1", "The Hunger Games", "Friday After Next", "Minions & Monsters", "The Hunger Games: Mockingjay – Part 2", "Sing"] },
+  { service: "hulu", label: "Hulu", snapshot: "Dec 9, 2026", top10: ["Home Alone 2: Lost in New York", "The Dog Stars", "Runner", "The Hunger Games: Catching Fire", "The Holiday", "The Hunger Games", "National Lampoon's Christmas Vacation", "The Hunger Games: The Ballad of Songbirds & Snakes", "The Hunger Games: Mockingjay – Part 2", "The Hunger Games: Mockingjay – Part 1"] },
 ];
 
 // ==================== UTILS ====================
