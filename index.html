@@ -65,6 +65,29 @@
   .btn-sort { background: var(--card2); border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
   .btn-sort:hover, .btn-sort.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
+
+  /* Marvel tab */
+  .mv-intro { font-size: 0.8rem; color: var(--muted); margin: -6px 0 16px; line-height: 1.5; }
+  .mv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+  .mv-col { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .mv-col h3 { font-size: 0.95rem; padding: 12px 14px 4px; color: var(--text); }
+  .mv-col .mv-sub { font-size: 0.72rem; color: var(--muted); padding: 0 14px 10px; border-bottom: 1px solid var(--border); line-height: 1.45; }
+  .mv-list { list-style: none; }
+  .mv-row { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: start; padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: 0.8rem; }
+  .mv-row:last-child { border-bottom: none; }
+  .mv-num { color: var(--muted); font-size: 0.72rem; padding-top: 1px; }
+  .mv-meta { color: var(--muted); font-size: 0.72rem; white-space: nowrap; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .mv-note { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+  .mv-swap { color: var(--accent2); }
+  .mv-finale { background: rgba(229,0,0,0.12); font-weight: 700; }
+  .mv-finale .mv-num { color: var(--accent); }
+  .mv-done .mv-title { color: var(--muted); text-decoration: line-through; }
+  .mv-today { background: rgba(255,215,0,0.10); box-shadow: inset 3px 0 0 var(--accent2); }
+  .mv-tag { font-size: 0.65rem; color: var(--watching); font-weight: 700; }
+  .mv-tag-today { color: var(--accent2); }
+  .mv-why { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent2); border-radius: 10px; padding: 14px 16px; font-size: 0.8rem; line-height: 1.55; }
+  .mv-why b { color: var(--accent2); }
+
   /* Content panels */
   .panel { display: none; padding: 20px; }
   .panel.active { display: block; }
@@ -265,6 +288,7 @@
   <div class="tab" onclick="showTab('movie-premieres')">🎥 Coming to Theaters</div>
   <div class="tab" onclick="showTab('news')">📰 This Week's News</div>
   <div class="tab" onclick="showTab('trending')">🔥 Trending Now</div>
+  <div class="tab" onclick="showTab('marvel')">🦸 Marvel Countdown</div>
 </div>
 
 <!-- ============ TV SHOWS ============ -->
@@ -511,6 +535,30 @@
   </div>
   <div id="trending-grid" style="padding:0 20px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;"></div>
 </div>
+
+<div id="tab-marvel" class="panel">
+  <div class="section-title">🦸 Marvel Countdown — Avengers: Doomsday opens Dec 18, 2026</div>
+  <div class="mv-intro">Marvel Studios (MCU) films only. Disney+ series appear in the watch plan where they matter for the story.</div>
+  <div class="mv-grid">
+    <div class="mv-col">
+      <h3>1 · Release Order</h3>
+      <div class="mv-sub">Every MCU theatrical film by U.S. premiere date — 39 films, Iron Man to Doomsday.</div>
+      <ol class="mv-list" id="marvel-release"></ol>
+    </div>
+    <div class="mv-col">
+      <h3>2 · Story Order</h3>
+      <div class="mv-sub">In-universe chronology, following Disney+'s timeline order. Placements after Endgame are approximate; Fantastic Four takes place in its own universe (Earth-828) before crossing over.</div>
+      <ol class="mv-list" id="marvel-timeline"></ol>
+    </div>
+    <div class="mv-col">
+      <h3>3 · The Watch Plan</h3>
+      <div class="mv-sub">One a day from Dec 8, ending with Doomsday on Tue 12/22. Past days cross off automatically.</div>
+      <ol class="mv-list" id="marvel-plan"></ol>
+    </div>
+  </div>
+  <div class="mv-why"><b>Why the one swap (Fri 12/18):</b> Captain America: Civil War replaces X-Men (2000). Civil War is why there's no single Avengers team going into Doomsday. It also sets up Bucky, Zemo and the government-control fight that Brave New World and Thunderbolts* build on. And with Robert Downey Jr. now playing Doctor Doom, it's his darkest turn as Tony. X2 the next night still brings in the returning Fox X-Men cast (Stewart, McKellen, Marsden, Cumming, Romijn), so the 2000 film is the easiest to cut. Prefer the original? Watch X-Men on the 18th and skip Civil War.</div>
+</div>
+
 
 <div class="footer">
   Sources: <a href="https://www.tvline.com" target="_blank">TVLine</a> · <a href="https://editorial.rottentomatoes.com/article/tv-premiere-dates-2026/" target="_blank">Rotten Tomatoes</a> · <a href="https://www.hollywoodreporter.com/lists/2026-tv-premiere-dates-calendar/" target="_blank">Hollywood Reporter</a>
@@ -1186,6 +1234,30 @@ function renderTrending() {
     </div>`).join('');
 }
 
+// ==================== MARVEL ====================
+const MARVEL_RELEASE = [{"t": "Iron Man", "d": "2008-05-02"}, {"t": "The Incredible Hulk", "d": "2008-06-13"}, {"t": "Iron Man 2", "d": "2010-05-07"}, {"t": "Thor", "d": "2011-05-06"}, {"t": "Captain America: The First Avenger", "d": "2011-07-22"}, {"t": "The Avengers", "d": "2012-05-04"}, {"t": "Iron Man 3", "d": "2013-05-03"}, {"t": "Thor: The Dark World", "d": "2013-11-08"}, {"t": "Captain America: The Winter Soldier", "d": "2014-04-04"}, {"t": "Guardians of the Galaxy", "d": "2014-08-01"}, {"t": "Avengers: Age of Ultron", "d": "2015-05-01"}, {"t": "Ant-Man", "d": "2015-07-17"}, {"t": "Captain America: Civil War", "d": "2016-05-06"}, {"t": "Doctor Strange", "d": "2016-11-04"}, {"t": "Guardians of the Galaxy Vol. 2", "d": "2017-05-05"}, {"t": "Spider-Man: Homecoming", "d": "2017-07-07"}, {"t": "Thor: Ragnarok", "d": "2017-11-03"}, {"t": "Black Panther", "d": "2018-02-16"}, {"t": "Avengers: Infinity War", "d": "2018-04-27"}, {"t": "Ant-Man and the Wasp", "d": "2018-07-06"}, {"t": "Captain Marvel", "d": "2019-03-08"}, {"t": "Avengers: Endgame", "d": "2019-04-26"}, {"t": "Spider-Man: Far From Home", "d": "2019-07-02"}, {"t": "Black Widow", "d": "2021-07-09"}, {"t": "Shang-Chi and the Legend of the Ten Rings", "d": "2021-09-03"}, {"t": "Eternals", "d": "2021-11-05"}, {"t": "Spider-Man: No Way Home", "d": "2021-12-17"}, {"t": "Doctor Strange in the Multiverse of Madness", "d": "2022-05-06"}, {"t": "Thor: Love and Thunder", "d": "2022-07-08"}, {"t": "Black Panther: Wakanda Forever", "d": "2022-11-11"}, {"t": "Ant-Man and the Wasp: Quantumania", "d": "2023-02-17"}, {"t": "Guardians of the Galaxy Vol. 3", "d": "2023-05-05"}, {"t": "The Marvels", "d": "2023-11-10"}, {"t": "Deadpool & Wolverine", "d": "2024-07-26"}, {"t": "Captain America: Brave New World", "d": "2025-02-14"}, {"t": "Thunderbolts*", "d": "2025-05-02"}, {"t": "The Fantastic Four: First Steps", "d": "2025-07-25"}, {"t": "Spider-Man: Brand New Day", "d": "2026-07-31"}, {"t": "Avengers: Doomsday", "d": "2026-12-18"}];
+const MARVEL_TIMELINE = [{"t": "Captain America: The First Avenger", "e": "1940s"}, {"t": "Captain Marvel", "e": "1995"}, {"t": "Iron Man", "e": "2008"}, {"t": "Iron Man 2", "e": "2010"}, {"t": "The Incredible Hulk", "e": "2010"}, {"t": "Thor", "e": "2010"}, {"t": "The Avengers", "e": "2012"}, {"t": "Thor: The Dark World", "e": "2013"}, {"t": "Iron Man 3", "e": "2013"}, {"t": "Captain America: The Winter Soldier", "e": "2014"}, {"t": "Guardians of the Galaxy", "e": "2014"}, {"t": "Guardians of the Galaxy Vol. 2", "e": "2014"}, {"t": "Avengers: Age of Ultron", "e": "2015"}, {"t": "Ant-Man", "e": "2015"}, {"t": "Captain America: Civil War", "e": "2016"}, {"t": "Black Widow", "e": "2016"}, {"t": "Black Panther", "e": "2016"}, {"t": "Spider-Man: Homecoming", "e": "2016"}, {"t": "Doctor Strange", "e": "2016–17"}, {"t": "Thor: Ragnarok", "e": "2017"}, {"t": "Ant-Man and the Wasp", "e": "2018"}, {"t": "Avengers: Infinity War", "e": "2018"}, {"t": "Avengers: Endgame", "e": "2018–23"}, {"t": "Spider-Man: Far From Home", "e": "2024"}, {"t": "Shang-Chi and the Legend of the Ten Rings", "e": "2024"}, {"t": "Eternals", "e": "2024"}, {"t": "Spider-Man: No Way Home", "e": "2024"}, {"t": "Doctor Strange in the Multiverse of Madness", "e": "2024"}, {"t": "Thor: Love and Thunder", "e": "2025"}, {"t": "Black Panther: Wakanda Forever", "e": "2025"}, {"t": "Ant-Man and the Wasp: Quantumania", "e": "2025"}, {"t": "Guardians of the Galaxy Vol. 3", "e": "2026"}, {"t": "The Marvels", "e": "2026"}, {"t": "Deadpool & Wolverine", "e": "2026"}, {"t": "Captain America: Brave New World", "e": "2027"}, {"t": "Thunderbolts*", "e": "2027"}, {"t": "Spider-Man: Brand New Day", "e": "~2027"}, {"t": "The Fantastic Four: First Steps", "e": "Earth-828"}, {"t": "Avengers: Doomsday", "e": "Multiverse"}];
+const MARVEL_PLAN = [{"d": "2026-12-08", "t": "Iron Man", "n": "", "was": null}, {"d": "2026-12-09", "t": "Captain America: The First Avenger", "n": "", "was": null}, {"d": "2026-12-10", "t": "The Avengers", "n": "", "was": null}, {"d": "2026-12-11", "t": "Avengers: Infinity War", "n": "", "was": null}, {"d": "2026-12-12", "t": "Avengers: Endgame", "n": "", "was": null}, {"d": "2026-12-13", "t": "Loki Season 1", "n": "About 5 hours", "was": null}, {"d": "2026-12-14", "t": "Loki Season 2, eps 1–3", "n": "", "was": null}, {"d": "2026-12-15", "t": "Loki Season 2, eps 4–6", "n": "", "was": null}, {"d": "2026-12-16", "t": "Spider-Man: No Way Home", "n": "", "was": null}, {"d": "2026-12-17", "t": "Doctor Strange in the Multiverse of Madness", "n": "", "was": null}, {"d": "2026-12-18", "t": "Captain America: Civil War", "n": "Doomsday opens in theaters today", "was": "X-Men (2000)"}, {"d": "2026-12-19", "t": "X2, then Deadpool & Wolverine", "n": "", "was": null}, {"d": "2026-12-20", "t": "Thunderbolts*", "n": "", "was": null}, {"d": "2026-12-21", "t": "The Fantastic Four: First Steps", "n": "Watch through the credits", "was": null}, {"d": "2026-12-22", "t": "Avengers: Doomsday", "n": "🎬 In theaters", "was": null}];
+
+function renderMarvel() {
+  const fmt = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const dow = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' });
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const isFinale = t => t === 'Avengers: Doomsday';
+  document.getElementById('marvel-release').innerHTML = MARVEL_RELEASE.map((m, i) =>
+    `<li class="mv-row${isFinale(m.t) ? ' mv-finale' : ''}"><span class="mv-num">${i + 1}</span><span class="mv-title">${esc(m.t)}</span><span class="mv-meta">${fmt(m.d)}</span></li>`).join('');
+  document.getElementById('marvel-timeline').innerHTML = MARVEL_TIMELINE.map((m, i) =>
+    `<li class="mv-row${isFinale(m.t) ? ' mv-finale' : ''}"><span class="mv-num">${i + 1}</span><span class="mv-title">${esc(m.t)}</span><span class="mv-meta">${esc(m.e)}</span></li>`).join('');
+  const now = new Date(); const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  document.getElementById('marvel-plan').innerHTML = MARVEL_PLAN.map((m, i) => {
+    const state = m.d < today ? 'mv-done' : (m.d === today ? 'mv-today' : '');
+    const badge = m.d < today ? '<span class="mv-tag">✓ Done</span>' : (m.d === today ? '<span class="mv-tag mv-tag-today">Tonight</span>' : '');
+    const swap = m.was ? `<div class="mv-note mv-swap">Suggested swap — replaces ${esc(m.was)}</div>` : '';
+    const note = m.n ? `<div class="mv-note">${esc(m.n)}</div>` : '';
+    return `<li class="mv-row ${state}${isFinale(m.t) ? ' mv-finale' : ''}"><span class="mv-num">${isFinale(m.t) ? '★' : i + 1}</span><span class="mv-title">${esc(m.t)}${note}${swap}</span><span class="mv-meta">${dow(m.d)}${badge}</span></li>`;
+  }).join('');
+}
+
 // ==================== TABS ====================
 function showTab(name) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -1294,6 +1366,7 @@ function sortMoviesBy(mode) {
 
 // ==================== INIT ====================
 document.addEventListener('DOMContentLoaded', async () => {
+  renderMarvel();
   await ensureProfileSelected();
   const profileLabelEl = document.getElementById('profileLabel');
   if (profileLabelEl) profileLabelEl.textContent = `${PROFILE} (switch)`;
